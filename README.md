@@ -37,7 +37,7 @@ These prebuilts currently cover:
 * GPU
 
 > [!IMPORTANT]
-> Keep your Windows install if you can. If the trackpad gets into a bad state, the easiest known reset right now is to reboot into Windows and then back into Linux.
+> Keep your Windows install if you can. If the trackpad gets into a bad state, the easiest known reset right now is to reboot into Windows and then back into Linux. Alternatively hold the power button down until you hit the black screen with the white windows logo (roughly 15-20 seconds), then boot into linux.
 
 Steps:
 * Allocate disk partition space for dual booting (**highly recommended** with bleeding-edge unsupported Linux).
