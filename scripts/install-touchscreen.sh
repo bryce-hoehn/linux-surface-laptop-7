@@ -40,9 +40,7 @@ esac
     die "Run using sudo bash \"$0\" $mode"
 
 if [[ "$mode" != --restore ]]; then
-    for tool in dtc fdtoverlay fdtget sha256sum readlink cmp mktemp; do
-        command -v "$tool" >/dev/null || die "Required tool missing: $tool"
-    done
+    bash "$directory/../../../scripts/install-deps.sh" --check || exit 1
 fi
 
 [[ "$(uname -r)" == "$kernel" ]] || die "Expected running kernel $kernel."

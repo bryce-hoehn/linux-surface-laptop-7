@@ -73,9 +73,8 @@ model=$(tr -d '\0' < /proc/device-tree/model)
 [[ "$model" == 'Microsoft Surface Laptop 7 (15 inch)' ]] ||
     die "Unsupported model: $model"
 
-for tool in dtc fdtoverlay fdtget grub-script-check findmnt mktemp; do
-    command -v "$tool" >/dev/null || die "Required tool not found: $tool"
-done
+bash "$script_dir/../../../scripts/install-deps.sh" --check || exit 1
+
 [[ -f "$overlay" && -r "$base" ]] || die "Overlay or matching base DTB is missing."
 [[ -f "/boot/vmlinuz-$kernel" && -f "/boot/initrd.img-$kernel" ]] ||
     die "Matching kernel or initramfs is missing."
