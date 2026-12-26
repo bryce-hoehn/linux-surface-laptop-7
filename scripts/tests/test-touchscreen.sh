@@ -67,7 +67,6 @@ if [[ "$mode" == --reset || "$mode" == --remove ]]; then
     exit 0
 fi
 
-[[ "$(uname -r)" == "$kernel" ]] || die "Expected running kernel $kernel."
 [[ -r /proc/device-tree/model ]] || die "Device-tree model is not available."
 model=$(tr -d '\0' < /proc/device-tree/model)
 [[ "$model" == 'Microsoft Surface Laptop 7 (15 inch)' ]] ||

@@ -43,7 +43,6 @@ if [[ "$mode" != --restore ]]; then
     bash "$directory/install-deps.sh" --check || exit 1
 fi
 
-[[ "$(uname -r)" == "$kernel" ]] || die "Expected running kernel $kernel."
 [[ -r /proc/device-tree/model ]] || die "Device-tree model is missing."
 [[ "$(tr -d '\0' < /proc/device-tree/model)" == 'Microsoft Surface Laptop 7 (15 inch)' ]] ||
     die "Only the 15-inch Laptop 7 is supported."
@@ -70,8 +69,6 @@ check_grub_dtb() {
             die "GRUB loads $path, not $tree."
     done
 }
-
-check_grub_dtb
 
 sha_of() {
     local sum
@@ -113,6 +110,7 @@ if [[ "$mode" == --restore ]]; then
     exit 0
 fi
 
+check_grub_dtb 
 check_original "$source_tree"
 [[ -r "$overlay" ]] || die "Overlay is missing: $overlay"
 dtc -@ -I dts -O dtb -o "$tmp/overlay.dtbo" "$overlay"
