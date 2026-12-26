@@ -48,9 +48,6 @@ fi
 [[ "$(tr -d '\0' < /proc/device-tree/model)" == 'Microsoft Surface Laptop 7 (15 inch)' ]] ||
     die "Only the 15-inch Laptop 7 is supported."
 [[ -f "$tree" && ! -L "$tree" ]] || die "Expected a regular DTB at $tree."
-[[ "$(readlink -f "/boot/dtb-$kernel")" == "$tree" &&
-    "$(readlink -f /boot/dtb)" == "$tree" ]] ||
-    die "Normal boot DTB links do not resolve to the expected tree."
 [[ ! -L "$backup" ]] || die "Backup path is a symlink; refusing."
 
 check_grub_dtb() {
