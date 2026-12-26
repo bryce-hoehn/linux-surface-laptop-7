@@ -39,9 +39,12 @@ esac
 [[ "$mode" == --check || $EUID -eq 0 ]] ||
     die "Run using sudo bash \"$0\" $mode"
 
-for tool in dtc fdtoverlay fdtget sha256sum readlink cmp mktemp; do
-    command -v "$tool" >/dev/null || die "Required tool missing: $tool"
-done
+if [[ "$mode" != --restore ]]; then
+    for tool in dtc fdtoverlay fdtget sha256sum readlink cmp mktemp; do
+        command -v "$tool" >/dev/null || die "Required tool missing: $tool"
+    done
+fi
+
 [[ "$(uname -r)" == "$kernel" ]] || die "Expected running kernel $kernel."
 [[ -r /proc/device-tree/model ]] || die "Device-tree model is missing."
 [[ "$(tr -d '\0' < /proc/device-tree/model)" == 'Microsoft Surface Laptop 7 (15 inch)' ]] ||
