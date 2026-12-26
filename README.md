@@ -56,7 +56,7 @@ Windows and then return to Linux. See the ELLX fixes before relying on suspend.
 
 | Path | Contents |
 | --- | --- |
-| [surface.sh](surface.sh) | Main entry point for the helper commands below. |
+| [scripts/setup.sh](scripts/setup.sh) | Main entry point for the helper commands below. |
 | [scripts/](scripts/) | Wi-Fi board-data repacking and Microsoft firmware extraction helpers. |
 | [patches/](patches/) | Kernel patches, touchscreen overlay tooling, and patch lifecycle folders. See the [patch index](docs/patches.md). |
 | [config/](config/) | Touchpad calibration and OV02C10 camera configuration / libcamera notes. |
@@ -70,20 +70,20 @@ applying it.
 
 ## Helper commands
 
-Run `./surface.sh help` for the built-in usage summary. Commands that modify
+Run `./scripts/setup.sh help` for the built-in usage summary. Commands that modify
 the system use `sudo`; none reboot automatically.
 
 | Command | Purpose |
 | --- | --- |
-| `./surface.sh wifi-board` | Download, modify, and install ath12k `board-2.bin`. |
-| `./surface.sh firmware` | Extract selected DSP/GPU files from the Microsoft firmware MSI. |
-| `./surface.sh touch-status` | Report the touchscreen test and normal-boot installation state. |
-| `./surface.sh touch-check` | Build and validate the touchscreen overlay offline. |
-| `./surface.sh touch-test` | Install a separately selectable experimental GRUB entry. |
-| `./surface.sh touch-reset` | Remove the managed touchscreen test entry and DTB. |
-| `./surface.sh touch-install` | Apply the tested overlay to the normal-boot DTB. |
-| `./surface.sh touch-restore` | Restore the saved normal-boot DTB. |
-| `./surface.sh touch-remove-all` | Restore the original DTB if needed and remove the test entry. |
+| `./scripts/setup.sh wifi-board` | Download, modify, and install ath12k `board-2.bin`. |
+| `./scripts/setup.sh firmware` | Extract selected DSP/GPU files from the Microsoft firmware MSI. |
+| `./scripts/setup.sh touch-status` | Report the touchscreen test and normal-boot installation state. |
+| `./scripts/setup.sh touch-check` | Build and validate the touchscreen overlay offline. |
+| `./scripts/setup.sh touch-test` | Install a separately selectable experimental GRUB entry. |
+| `./scripts/setup.sh touch-reset` | Remove the managed touchscreen test entry and DTB. |
+| `./scripts/setup.sh touch-install` | Apply the tested overlay to the normal-boot DTB. |
+| `./scripts/setup.sh touch-restore` | Restore the saved normal-boot DTB. |
+| `./scripts/setup.sh touch-remove-all` | Restore the original DTB if needed and remove the test entry. |
 
 The touchscreen commands are only for the 15-inch model with the exact ELLX
 `7.3.0-rc3+` setup documented in the
@@ -101,7 +101,7 @@ building or applying it.
 The firmware extraction helper downloads a Microsoft MSI and copies selected
 files into `/lib/firmware/updates/qcom/x1e80100/microsoft/`. It requires
 `wget` and `msiextract`; review the script and confirm that its fixed MSI URL
-is still appropriate before running `./surface.sh firmware`.
+is still appropriate before running `./scripts/setup.sh firmware`.
 
 ## Other notes
 

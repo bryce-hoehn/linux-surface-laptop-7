@@ -12,7 +12,6 @@ kernel before use.
 | [`patches/`](../patches/) root | Older/manual patches kept at their original paths for existing instructions and references. |
 | [`patches/outgoing/`](../patches/outgoing/) | Work intended for submission or review; not a declaration that it has been submitted or accepted. |
 | [`patches/upstreamed/`](../patches/upstreamed/) | Historical patches retained for context; do not reapply if the change is already in your kernel. |
-| [`patches/001-touch/`](../patches/001-touch/) | Separate device-tree overlay and guarded test/install scripts for one exact 15-inch ELLX kernel setup. See the [touchscreen guide](touchscreen.md). |
 
 ## Root-level patches
 

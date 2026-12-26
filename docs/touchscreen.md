@@ -50,20 +50,20 @@ Run commands from the repository root.
 This changes no boot files or hardware settings:
 
 ```bash
-./surface.sh touch-check
+./scripts/setup.sh touch-check
 ```
 
 Equivalent direct commands are:
 
 ```bash
-bash patches/001-touch/test/test-touchscreen.sh --check
-bash patches/001-touch/fix/install-touchscreen.sh --check
+bash scripts/tests/test-touchscreen.sh --check
+bash scripts/install-touchscreen.sh --check
 ```
 
 ### 2. Try a separate GRUB entry
 
 ```bash
-./surface.sh touch-test
+./scripts/setup.sh touch-test
 ```
 
 The script requires typing `INSTALL`. It creates
@@ -81,7 +81,7 @@ the hardware works.
 To remove the separate test entry and test DTB:
 
 ```bash
-./surface.sh touch-reset
+./scripts/setup.sh touch-reset
 ```
 
 This removes the script-managed `/boot/grub/custom.cfg` and its 15-second
@@ -93,7 +93,7 @@ Do not add unrelated entries to that managed `custom.cfg`.
 Only after confirming touchscreen operation with the test entry:
 
 ```bash
-./surface.sh touch-install
+./scripts/setup.sh touch-install
 ```
 
 The script requires typing `APPLY`. It checks that the running kernel, model,
@@ -110,7 +110,7 @@ replace it.
 Restore from a working Linux boot:
 
 ```bash
-./surface.sh touch-restore
+./scripts/setup.sh touch-restore
 ```
 
 If Linux cannot boot, use recovery media to mount the root filesystem and
@@ -119,10 +119,10 @@ restore the `.dtb.before-touchscreen` backup over the corresponding `.dtb`.
 To restore the original DTB if installed and remove the test entry in one step:
 
 ```bash
-./surface.sh touch-remove-all
+./scripts/setup.sh touch-remove-all
 ```
 
-The original backup is retained. Use `./surface.sh touch-status` to inspect
+The original backup is retained. Use `./scripts/setup.sh touch-status` to inspect
 the normal DTB and test artifacts.
 
 ## Manual offline overlay validation

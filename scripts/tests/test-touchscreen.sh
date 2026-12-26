@@ -7,7 +7,7 @@ overlay="$script_dir/../fix/romulus15-touchscreen.dtso"
 base="/boot/dtbs/$kernel/qcom/x1e80100-microsoft-romulus15.dtb"
 candidate=/boot/romulus15-touchscreen-test.dtb
 custom=/boot/grub/custom.cfg
-marker='# Managed by linux-surface-laptop-7-RKI/patches/001-touch/test/test-touchscreen.sh'
+marker='# Managed by linux-surface-laptop-7-RKI/scripts/tests/test-touchscreen.sh'
 legacy_marker='# Managed by linux-surface-laptop-7-RKI/test-touchscreen.sh'
 mode=${1:---check}
 

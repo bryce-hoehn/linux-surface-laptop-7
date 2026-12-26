@@ -3,8 +3,8 @@
 set -euo pipefail
 
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-touch_test="$root/patches/001-touch/test/test-touchscreen.sh"
-touch_fix="$root/patches/001-touch/fix/install-touchscreen.sh"
+touch_test="$root/scripts/tests/test-touchscreen.sh"
+touch_fix="$root/scripts/install-touchscreen.sh"
 kernel=7.3.0-rc3+
 dtb="/boot/dtbs/$kernel/qcom/x1e80100-microsoft-romulus15.dtb"
 original_sha=fcd6ed25e8d3adf76aa232e911f91162afe8a006d620aa85c72a607c4a31b508
@@ -12,7 +12,7 @@ patched_sha=91760f726a8df2bce9cdb63ed58f9a91bf4f5523f9566e4e4c1cab8c7eaef771
 
 usage() {
     cat <<'EOF'
-Usage: ./surface.sh <command>
+Usage: ./scripts/setup.sh <command>
 
 Setup:
   wifi-board        Repack ath12k board-2.bin for WiFi (scripts/fix-board-2-wifi.sh)
