@@ -3,7 +3,7 @@ set -euo pipefail
 
 kernel=7.3.0-rc3+
 script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-overlay="$script_dir/../fix/romulus15-touchscreen.dtso"
+overlay="$script_dir/../../patches/romulus15-touchscreen.dtso"
 base="/boot/dtbs/$kernel/qcom/x1e80100-microsoft-romulus15.dtb"
 candidate=/boot/romulus15-touchscreen-test.dtb
 custom=/boot/grub/custom.cfg
@@ -73,7 +73,7 @@ model=$(tr -d '\0' < /proc/device-tree/model)
 [[ "$model" == 'Microsoft Surface Laptop 7 (15 inch)' ]] ||
     die "Unsupported model: $model"
 
-bash "$script_dir/../../../scripts/install-deps.sh" --check || exit 1
+bash "$script_dir/../install-deps.sh" --check || exit 1
 
 [[ -f "$overlay" && -r "$base" ]] || die "Overlay or matching base DTB is missing."
 [[ -f "/boot/vmlinuz-$kernel" && -f "/boot/initrd.img-$kernel" ]] ||

@@ -2,7 +2,7 @@
 # One entry point for this repository's helper, patch, and test scripts.
 set -euo pipefail
 
-root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 touch_test="$root/scripts/tests/test-touchscreen.sh"
 touch_fix="$root/scripts/install-touchscreen.sh"
 kernel=7.3.0-rc3+

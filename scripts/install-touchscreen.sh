@@ -5,7 +5,7 @@ kernel=7.3.0-rc3+
 directory=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 tree="/boot/dtbs/$kernel/qcom/x1e80100-microsoft-romulus15.dtb"
 backup="$tree.before-touchscreen"
-overlay="$directory/romulus15-touchscreen.dtso"
+overlay="$directory/../patches/romulus15-touchscreen.dtso"
 original_sha=fcd6ed25e8d3adf76aa232e911f91162afe8a006d620aa85c72a607c4a31b508
 # SHA-256 of the DTB that was boot-tested through the separate GRUB entry.
 tested_sha=91760f726a8df2bce9cdb63ed58f9a91bf4f5523f9566e4e4c1cab8c7eaef771
@@ -40,7 +40,7 @@ esac
     die "Run using sudo bash \"$0\" $mode"
 
 if [[ "$mode" != --restore ]]; then
-    bash "$directory/../../../scripts/install-deps.sh" --check || exit 1
+    bash "$directory/install-deps.sh" --check || exit 1
 fi
 
 [[ "$(uname -r)" == "$kernel" ]] || die "Expected running kernel $kernel."
