@@ -52,6 +52,29 @@ done
     die "Normal boot DTB links do not resolve to the expected tree."
 [[ ! -L "$backup" ]] || die "Backup path is a symlink; refusing."
 
+check_grub_dtb() {
+    local cfg=/boot/grub/grub.cfg path
+    local -a used
+    if [[ ! -r "$cfg" ]]; then
+        [[ "$mode" == --check ]] || die "Cannot read $cfg."
+        printf 'Skipped GRUB DTB check: run with sudo to read %s\n' "$cfg"
+        return
+    fi
+    mapfile -t used < <(awk -v image="/boot/vmlinuz-$kernel" '
+        $1 == "menuentry" { match_kernel = 0 }
+        $1 == "linux" { match_kernel = ($2 == image) }
+        $1 == "devicetree" && match_kernel { print $2 }
+    ' "$cfg" | sort -u)
+    ((${#used[@]})) ||
+        die "GRUB loads no DTB for $kernel. Run: sudo ln -s $tree /boot/dtb-$kernel && sudo update-grub"
+    for path in "${used[@]}"; do
+        [[ "$(readlink -f -- "$path")" == "$tree" ]] ||
+            die "GRUB loads $path, not $tree."
+    done
+}
+
+check_grub_dtb
+
 sha_of() {
     local sum
     sum=$(sha256sum "$1")
