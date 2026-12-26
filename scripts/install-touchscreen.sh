@@ -71,8 +71,6 @@ check_grub_dtb() {
     done
 }
 
-check_grub_dtb
-
 sha_of() {
     local sum
     sum=$(sha256sum "$1")
@@ -113,6 +111,7 @@ if [[ "$mode" == --restore ]]; then
     exit 0
 fi
 
+check_grub_dtb 
 check_original "$source_tree"
 [[ -r "$overlay" ]] || die "Overlay is missing: $overlay"
 dtc -@ -I dts -O dtb -o "$tmp/overlay.dtbo" "$overlay"
