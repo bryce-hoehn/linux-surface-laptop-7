@@ -50,7 +50,7 @@ Run commands from the repository root.
 This changes no boot files or hardware settings:
 
 ```bash
-./scripts/setup.sh touch-check
+./surface.sh touch-check
 ```
 
 Equivalent direct commands are:
@@ -63,7 +63,7 @@ bash scripts/install-touchscreen.sh --check
 ### 2. Try a separate GRUB entry
 
 ```bash
-./scripts/setup.sh touch-test
+./surface.sh touch-test
 ```
 
 The script requires typing `INSTALL`. It creates
@@ -81,7 +81,7 @@ the hardware works.
 To remove the separate test entry and test DTB:
 
 ```bash
-./scripts/setup.sh touch-reset
+./surface.sh touch-reset
 ```
 
 This removes the script-managed `/boot/grub/custom.cfg` and its 15-second
@@ -93,7 +93,7 @@ Do not add unrelated entries to that managed `custom.cfg`.
 Only after confirming touchscreen operation with the test entry:
 
 ```bash
-./scripts/setup.sh touch-install
+./surface.sh touch-install
 ```
 
 The script requires typing `APPLY`. It checks that the running kernel, model,
@@ -110,7 +110,7 @@ replace it.
 Restore from a working Linux boot:
 
 ```bash
-./scripts/setup.sh touch-restore
+./surface.sh touch-restore
 ```
 
 If Linux cannot boot, use recovery media to mount the root filesystem and
@@ -119,10 +119,10 @@ restore the `.dtb.before-touchscreen` backup over the corresponding `.dtb`.
 To restore the original DTB if installed and remove the test entry in one step:
 
 ```bash
-./scripts/setup.sh touch-remove-all
+./surface.sh touch-remove-all
 ```
 
-The original backup is retained. Use `./scripts/setup.sh touch-status` to inspect
+The original backup is retained. Use `./surface.sh touch-status` to inspect
 the normal DTB and test artifacts.
 
 ## Manual offline overlay validation
@@ -134,7 +134,7 @@ candidate manually without installing it:
 mkdir -p /tmp/romulus15-touchscreen-test
 dtc -@ -I dts -O dtb \
   -o /tmp/romulus15-touchscreen-test/touchscreen.dtbo \
-  patches/001-touch/fix/romulus15-touchscreen.dtso
+  patches/romulus15-touchscreen.dtso
 fdtoverlay \
   -i /boot/dtbs/7.3.0-rc3+/qcom/x1e80100-microsoft-romulus15.dtb \
   -o /tmp/romulus15-touchscreen-test/romulus15-touchscreen.dtb \

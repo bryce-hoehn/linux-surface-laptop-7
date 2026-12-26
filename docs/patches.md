@@ -17,7 +17,7 @@ kernel before use.
 
 | Patch | Purpose | Notes |
 | --- | --- | --- |
-| [`0001-wifi-rfkill-hack.patch`](../patches/0001-wifi-rfkill-hack.patch) | Bypasses the ath12k rfkill configuration path for the Wi-Fi setup described by the older manual kernel instructions. | A targeted workaround, not a general Wi-Fi fix. |
+| [`0001-wifi-rfkill-hack.patch`](../patches/0001-wifi-rfkill-hack.patch) | Bypasses the ath12k rfkill configuration path for the Wi-Fi setup described by the older manual kernel instructions. | A targeted workaround, not a general Wi-Fi fix. See [issue #1](https://github.com/bryce-hoehn/linux-surface-laptop-7/issues/1).|
 | [`0002-hid-over-spi.patch`](../patches/0002-hid-over-spi.patch) | Adds a HID-over-SPI transport driver. | The patch header attributes the implementation to the Surface Duo OSS kernel; verify compatibility and provenance before carrying it to another kernel. |
 
 ## Outgoing patch series

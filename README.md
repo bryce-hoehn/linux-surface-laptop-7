@@ -48,6 +48,9 @@ They are built for Ubuntu 26.04 and may also work on Debian.
 5. Install the matching ELLX `iptsd` package, reboot, then calibrate the
    touchpad if needed. The ELLX download page also has
    [suspend and resume fixes](https://public.hgci.org/software/ELLX/fixes/).
+6. Optionally enable the
+   touchscreen with `./scripts/setup.sh touch-install`. Read the
+   [touchscreen guide](docs/touchscreen.md) first.
 
 If the touchpad becomes unusable after suspend, the known recovery is to boot
 Windows and then return to Linux. See the ELLX fixes before relying on suspend.
