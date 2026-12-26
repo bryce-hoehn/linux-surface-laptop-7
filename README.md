@@ -13,15 +13,15 @@ Microsoft Surface Laptop 7 (X1 Elite / Romulus).
 
 | Hardware | Status | Notes |
 | --- | --- | --- |
-| NVMe, graphics, backlight | Working | Graphics requires firmware. |
-| USB and USB-C display | Working | USB over the Surface Connector has not been tested. See [issue #11](https://github.com/bryce-hoehn/linux-surface-laptop-7/issues/11). |
-| Wi-Fi and Bluetooth | Working | Requires firmware and a compatible kernel. See [Wi-Fi setup](#wi-fi-and-firmware). |
-| Audio | Working | See [issue #2](https://github.com/giantdwarf17/linux-surface-laptop-7/issues/2). |
-| Touchpad and keyboard | Working | Touchpad works with ELLX `iptsd`; calibration may be needed. |
-| Lid switch and suspend | Working | See [suspend notes](https://github.com/giantdwarf17/linux-surface-laptop-7/issues/7#issuecomment-2750000739). |
-| RTC | Working | See [issue #8](https://github.com/giantdwarf17/linux-surface-laptop-7/issues/8). |
-| Touchscreen | Experimental | Finger touch and gestures tested on one 15-inch model with ELLX `7.3.0-rc3+`. Pen is untested. See the [touchscreen guide](docs/touchscreen.md) and [issue #13](https://github.com/bryce-hoehn/linux-surface-laptop-7/issues/13). |
-| Camera | Experimental | Requires the outgoing kernel patches and libcamera tuning in [config/OV02C10-camera](config/OV02C10-camera/). See [issue #4](https://github.com/giantdwarf17/linux-surface-laptop-7/issues/4). |
+| NVMe, graphics, backlight | ✅ | Graphics requires firmware. |
+| USB and USB-C display | ✅ | USB over the Surface Connector has not been tested. See [issue #11](https://github.com/bryce-hoehn/linux-surface-laptop-7/issues/11). |
+| Wi-Fi and Bluetooth | ✅ | Requires firmware and a compatible kernel. See [Wi-Fi setup](#wi-fi-and-firmware). |
+| Audio | ✅ | See [issue #2](https://github.com/giantdwarf17/linux-surface-laptop-7/issues/2). |
+| Touchpad and keyboard | ✅ | Touchpad works with ELLX `iptsd`; calibration may be needed. |
+| Lid switch and suspend | ✅ | See [suspend notes](https://github.com/giantdwarf17/linux-surface-laptop-7/issues/7#issuecomment-2750000739). |
+| RTC | ✅ | See [issue #8](https://github.com/giantdwarf17/linux-surface-laptop-7/issues/8). |
+| Touchscreen | ✅ | Finger touch and gestures tested 15-inch model with ELLX `7.3.0-rc3+`. Pen is untested. See the [touchscreen guide](docs/touchscreen.md) and [issue #13](https://github.com/bryce-hoehn/linux-surface-laptop-7/issues/13). |
+| Camera | ⚠️ | Requires the outgoing kernel patches and libcamera tuning in [config/OV02C10-camera](config/OV02C10-camera/). See [issue #4](https://github.com/giantdwarf17/linux-surface-laptop-7/issues/4). The camera quality calibration is still hacky and poor. |
 
 Firmware is required for several components. The setup notes below are
 community-contributed and can become outdated; confirm kernel and package
